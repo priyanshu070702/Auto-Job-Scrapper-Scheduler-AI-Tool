@@ -9,8 +9,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from run import execute_job_radar
 from src.scrapers.base import logger
 
-# Desired run time in 24-hour format (e.g. "08:30" for 8:30 AM)
-TARGET_TIME = os.getenv("RUN_TIME", "08:30")
+# Desired run time in 24-hour format (e.g. "09:00" for 9:00 AM)
+TARGET_TIME = os.getenv("RUN_TIME", "09:00")
 
 def run_loop():
     logger.info(f"⏰ JobHunter AI daemon started. Scheduled to run daily at {TARGET_TIME}.")
