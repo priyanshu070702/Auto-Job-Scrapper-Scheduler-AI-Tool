@@ -1,5 +1,6 @@
 import os
 import smtplib
+import ssl
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from typing import List, Dict
@@ -187,11 +188,15 @@ class EmailNotifier:
 
         try:
             logger.info(f"[Notifier] Connecting to SMTP server {self.smtp_host}:{self.smtp_port}...")
+            ssl_ctx = ssl._create_unverified_context()
+            ssl_ctx.check_hostname = False
+            ssl_ctx.verify_mode = ssl.CERT_NONE
+
             if self.smtp_port == 465:
-                server = smtplib.SMTP_SSL(self.smtp_host, self.smtp_port, timeout=15)
+                server = smtplib.SMTP_SSL(self.smtp_host, self.smtp_port, context=ssl_ctx, timeout=15)
             else:
                 server = smtplib.SMTP(self.smtp_host, self.smtp_port, timeout=15)
-                server.starttls()
+                server.starttls(context=ssl_ctx)
 
             server.login(self.smtp_user, self.smtp_pass)
             server.sendmail(self.smtp_user, [self.to_email], msg.as_string())
