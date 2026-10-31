@@ -13,6 +13,7 @@ The system automatically scans live job boards (LinkedIn, Remotive, Arbeitnow, J
 
 - **Multi-Resume Profile Matching**: Evaluates every job against each of your three domain specializations with weighted scoring across titles, tech stack overlap, and experience level (2.5+ YOE / SDE 2).
 - **Multi-Source Real-Time Aggregator**:
+  - **Naukri.com**: Scrapes fresh, live Indian tech jobs (targeting Pune, Bangalore, Hyderabad, Remote) via direct API integration with dynamic cryptographic RSA `nkparam` authentication.
   - **LinkedIn Guest Job Search**: Scrapes live postings in India (Pune, Bangalore, Hyderabad, Remote) filtered for the last 24–72 hours (`f_TPR=r86400` / `r259200`) without requiring LinkedIn login or paid APIs.
   - **Remotive & RemoteOK**: Curated global remote developer openings.
   - **Arbeitnow & Jobicy**: Live engineering and tech postings.
