@@ -2,6 +2,7 @@ import concurrent.futures
 from typing import List
 from src.scrapers.base import logger
 from src.scrapers.linkedin import LinkedInScraper
+from src.scrapers.naukri import NaukriScraper
 from src.scrapers.remotive import RemotiveScraper
 from src.scrapers.arbeitnow import ArbeitnowScraper
 from src.scrapers.jobicy import JobicyScraper
@@ -9,6 +10,7 @@ from src.scrapers.remoteok import RemoteOKScraper
 from src.models import Job
 
 ALL_SCRAPERS = [
+    NaukriScraper,
     LinkedInScraper,
     RemotiveScraper,
     ArbeitnowScraper,
