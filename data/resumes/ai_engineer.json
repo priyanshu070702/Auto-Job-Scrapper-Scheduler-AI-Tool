@@ -1,0 +1,35 @@
+{
+  "profile_id": "ai_engineer",
+  "title": "AI & LLM / GenAI Engineer",
+  "experience_years": 2.5,
+  "experience_level": "Mid-Level / SDE 2",
+  "core_skills": [
+    "Agentic AI",
+    "LLMs",
+    "RAG",
+    "LangChain",
+    "Azure OpenAI",
+    "Azure AI Search",
+    "Vector Search",
+    "Semantic Chunking",
+    "Prompt Engineering",
+    "AST Processing",
+    "FastAPI",
+    "Python",
+    "PyMuPDF4LLM",
+    "Guardrails"
+  ],
+  "featured_projects": [
+    "SDLC Agentic AI Automation Framework (JIRA & Confluence parsing, AST code generation, build-breaker checks)",
+    "AI-Powered Investor Intelligence Platform (FastAPI, Azure OpenAI, Azure AI Search, AKS, Docker)",
+    "SiteSync AI Web Performance & Code Analyzer"
+  ],
+  "target_roles": [
+    "AI Engineer",
+    "LLM Engineer",
+    "Generative AI Engineer",
+    "Agentic AI Engineer",
+    "Applied AI Engineer",
+    "AI/ML Engineer"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "profile_id": "frontend_engineer",
+  "title": "Frontend & React / Next.js / TypeScript Engineer",
+  "experience_years": 2.5,
+  "experience_level": "Mid-Level / SDE 2",
+  "core_skills": [
+    "React.js",
+    "Next.js",
+    "TypeScript",
+    "JavaScript (ES6+)",
+    "Redux",
+    "react-i18next",
+    "HTML5",
+    "CSS3",
+    "Tailwind CSS",
+    "Responsive Web Design",
+    "State Management",
+    "Core Web Vitals",
+    "Web Performance Optimization"
+  ],
+  "featured_projects": [
+    "Enterprise Multilingual Framework (React.js, react-i18next across 50+ UI components and 10+ modules)",
+    "SiteSync AI Web Performance Auditing Platform (Next.js, Redis task queues, LCP/CLS optimization)",
+    "Brainvire Full-Stack Responsive Web Apps (React, Firebase)"
+  ],
+  "target_roles": [
+    "Frontend Engineer",
+    "React Developer",
+    "Next.js Developer",
+    "UI Engineer",
+    "SDE 2 Frontend",
+    "Full Stack Developer"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "profile_id": "backend_engineer",
+  "title": "Backend & Java / Spring Boot / Python Engineer",
+  "experience_years": 2.5,
+  "experience_level": "Mid-Level / SDE 2",
+  "core_skills": [
+    "Java",
+    "Spring Boot",
+    "Spring Batch",
+    "Microservices",
+    "REST APIs",
+    "PostgreSQL",
+    "Redis",
+    "Quartz Scheduler",
+    "JPA",
+    "Hibernate",
+    "Batch Processing",
+    "FastAPI",
+    "Python",
+    "Distributed Systems"
+  ],
+  "featured_projects": [
+    "Advanced Collections Payment Batch Processor (Spring Boot, Spring Batch, PostgreSQL, Quartz)",
+    "Fiserv Financial Microservices (15+ REST APIs, chunk execution, 40+ production defect fixes, security remediation)",
+    "SDLC AI Orchestration Services (Java Spring Boot + Python)"
+  ],
+  "target_roles": [
+    "Backend Engineer",
+    "Java Developer",
+    "Spring Boot Developer",
+    "SDE 2 Backend",
+    "Software Engineer 2",
+    "Java Backend Engineer"
+  ]
+}

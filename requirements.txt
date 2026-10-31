@@ -1,0 +1,5 @@
+# Core system runs on standard library Python 3 (zero mandatory pip dependencies!).
+# Optional convenience libraries:
+python-dotenv>=1.0.0
+requests>=2.31.0
+beautifulsoup4>=4.12.0
