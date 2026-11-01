@@ -39,9 +39,10 @@ class LinkedInScraper(BaseScraper):
             encoded_loc = urllib.parse.quote_plus(location)
 
             # LinkedIn guest API endpoint for infinite scroll / pagination
+            # f_E=2,3 -> Entry level (0-2y) & Associate (2-4y) matching ~2.5 YOE
             url = (
                 f"https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?"
-                f"keywords={encoded_kw}&location={encoded_loc}&f_TPR={time_filter}&start=0"
+                f"keywords={encoded_kw}&location={encoded_loc}&f_TPR={time_filter}&f_E=2%2C3&start=0"
             )
 
             html = self.fetch_url(url)

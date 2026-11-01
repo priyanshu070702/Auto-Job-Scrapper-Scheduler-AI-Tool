@@ -65,6 +65,9 @@ class EmailNotifier:
                             <span style="display:inline-block;background:{meta['bg_light']};color:{meta['badge_color']};font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;text-transform:uppercase;margin-bottom:4px;">
                                 {m.freshness_badge}
                             </span>
+                            <span style="display:inline-block;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;margin-bottom:4px;margin-left:4px;">
+                                {m.summary_reason.split(' | ')[0] if m.summary_reason else 'Exp: 2-4 Yrs'}
+                            </span>
                             <h3 style="margin:4px 0 2px 0;font-size:16px;color:#111827;font-weight:700;">
                                 <a href="{m.job.url}" target="_blank" style="color:#1e40af;text-decoration:none;">{m.job.title}</a>
                             </h3>

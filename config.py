@@ -94,6 +94,12 @@ CANDIDATE_INFO = {
 
 PROFILES = [AI_ENGINEER_PROFILE, BACKEND_ENGINEER_PROFILE, FRONTEND_ENGINEER_PROFILE]
 
+# Experience calibration around 2.5 YOE:
+CANDIDATE_EXP_YEARS = 2.5
+TARGET_EXP_MIN = 1.0       # Minimum acceptable experience (e.g. 1-3 yrs)
+TARGET_EXP_MAX = 4.5       # Maximum acceptable experience ceiling
+MAX_ALLOWED_MIN_EXP = 3.5  # Disqualify any role requiring > 3.5 yrs minimum exp (e.g. 5+, 6+, 8+)
+
 # Configuration settings
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = BASE_DIR

@@ -88,7 +88,7 @@ class NaukriScraper(BaseScraper):
                     "Referer": "https://www.naukri.com/",
                 }
 
-                # Filter for fresh openings: jobAge=3 (past 3 days), sort='f' (freshness)
+                # Filter for fresh openings: jobAge=3 (past 3 days), sort='f' (freshness), experience=2 (~2.5 YOE target)
                 params = {
                     "noOfResults": max_per_query,
                     "urlType": "search_by_keyword",
@@ -98,6 +98,7 @@ class NaukriScraper(BaseScraper):
                     "pageNo": 1,
                     "jobAge": 3,
                     "sort": "f",
+                    "experience": 2,
                 }
 
                 url = f"{self.SEARCH_URL}?{urllib.parse.urlencode(params)}"
