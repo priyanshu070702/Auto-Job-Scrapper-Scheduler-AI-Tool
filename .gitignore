@@ -4,3 +4,5 @@ __pycache__/
 .DS_Store
 .env
 data/cron.log
+data/scheduler*.log
+data/browser_session/

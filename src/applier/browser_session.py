@@ -4,10 +4,17 @@ import site
 import time
 from typing import Optional
 
-# Ensure user site packages and virtualenv site-packages are always in sys.path
-user_site = site.getusersitepackages()
-if user_site and user_site not in sys.path:
-    sys.path.insert(0, user_site)
+# Ensure all macOS user and homebrew site packages are in sys.path
+candidate_paths = [
+    site.getusersitepackages(),
+    os.path.expanduser("~/Library/Python/3.12/lib/python/site-packages"),
+    os.path.expanduser("~/Library/Python/3.9/lib/python/site-packages"),
+    "/opt/homebrew/lib/python3.12/site-packages",
+    "/usr/local/lib/python3.12/site-packages",
+]
+for p in candidate_paths:
+    if p and os.path.exists(p) and p not in sys.path:
+        sys.path.insert(0, p)
 
 # Check local virtualenv site-packages
 base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

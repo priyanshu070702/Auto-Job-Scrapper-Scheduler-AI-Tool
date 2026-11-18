@@ -1,14 +1,33 @@
 #!/usr/bin/env python3
 import os
 import sys
+
+# Auto-reexec inside project virtualenv (venv) if invoked with another python interpreter
+base_dir = os.path.dirname(os.path.abspath(__file__))
+venv_dir = os.path.join(base_dir, "venv")
+venv_python = os.path.join(venv_dir, "bin", "python3")
+
+if os.path.exists(venv_python):
+    current_prefix = os.path.realpath(sys.prefix)
+    target_prefix = os.path.realpath(venv_dir)
+    if current_prefix != target_prefix:
+        os.execv(venv_python, [venv_python] + sys.argv)
+
 import site
 import argparse
 import subprocess
 
-# Ensure user site packages and virtualenv site-packages are always in sys.path
-user_site = site.getusersitepackages()
-if user_site and user_site not in sys.path:
-    sys.path.insert(0, user_site)
+# Ensure all macOS user and homebrew site packages are in sys.path
+candidate_paths = [
+    site.getusersitepackages(),
+    os.path.expanduser("~/Library/Python/3.12/lib/python/site-packages"),
+    os.path.expanduser("~/Library/Python/3.9/lib/python/site-packages"),
+    "/opt/homebrew/lib/python3.12/site-packages",
+    "/usr/local/lib/python3.12/site-packages",
+]
+for p in candidate_paths:
+    if p and os.path.exists(p) and p not in sys.path:
+        sys.path.insert(0, p)
 
 base_dir = os.path.dirname(os.path.abspath(__file__))
 venv_site = os.path.join(base_dir, "venv", "lib", f"python{sys.version_info.major}.{sys.version_info.minor}", "site-packages")

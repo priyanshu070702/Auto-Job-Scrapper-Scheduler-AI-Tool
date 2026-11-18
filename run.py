@@ -1,6 +1,18 @@
 #!/usr/bin/env python3
 import os
 import sys
+
+# Auto-reexec inside project virtualenv (venv) if invoked with another python interpreter
+base_dir = os.path.dirname(os.path.abspath(__file__))
+venv_dir = os.path.join(base_dir, "venv")
+venv_python = os.path.join(venv_dir, "bin", "python3")
+
+if os.path.exists(venv_python):
+    current_prefix = os.path.realpath(sys.prefix)
+    target_prefix = os.path.realpath(venv_dir)
+    if current_prefix != target_prefix:
+        os.execv(venv_python, [venv_python] + sys.argv)
+
 import argparse
 from datetime import datetime
 from collections import defaultdict
