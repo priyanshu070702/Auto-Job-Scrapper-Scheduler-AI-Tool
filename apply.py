@@ -1,11 +1,22 @@
 #!/usr/bin/env python3
 import os
 import sys
+import site
 import argparse
 import subprocess
 
+# Ensure user site packages and virtualenv site-packages are always in sys.path
+user_site = site.getusersitepackages()
+if user_site and user_site not in sys.path:
+    sys.path.insert(0, user_site)
+
+base_dir = os.path.dirname(os.path.abspath(__file__))
+venv_site = os.path.join(base_dir, "venv", "lib", f"python{sys.version_info.major}.{sys.version_info.minor}", "site-packages")
+if os.path.exists(venv_site) and venv_site not in sys.path:
+    sys.path.insert(0, venv_site)
+
 # Add project root to sys.path
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, base_dir)
 
 from run import load_dotenv
 load_dotenv()

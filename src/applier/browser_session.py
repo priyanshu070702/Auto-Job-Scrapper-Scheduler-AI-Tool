@@ -1,7 +1,20 @@
 import os
 import sys
+import site
 import time
 from typing import Optional
+
+# Ensure user site packages and virtualenv site-packages are always in sys.path
+user_site = site.getusersitepackages()
+if user_site and user_site not in sys.path:
+    sys.path.insert(0, user_site)
+
+# Check local virtualenv site-packages
+base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+venv_site = os.path.join(base_dir, "venv", "lib", f"python{sys.version_info.major}.{sys.version_info.minor}", "site-packages")
+if os.path.exists(venv_site) and venv_site not in sys.path:
+    sys.path.insert(0, venv_site)
+
 from config import PROJECT_ROOT
 from src.scrapers.base import logger
 
@@ -11,8 +24,8 @@ def get_browser_context(headless: bool = False):
     """Launches or connects to persistent Playwright browser context."""
     try:
         from playwright.sync_api import sync_playwright
-    except ImportError:
-        logger.error("[BrowserSession] Playwright is not installed. Run: pip install playwright && playwright install chromium")
+    except Exception as e:
+        logger.error(f"[BrowserSession] Could not import Playwright: {e}")
         return None, None
 
     os.makedirs(SESSION_DIR, exist_ok=True)
@@ -22,7 +35,6 @@ def get_browser_context(headless: bool = False):
     context = pw.chromium.launch_persistent_context(
         user_data_dir=SESSION_DIR,
         headless=headless,
-        channel="chrome" if os.path.exists("/Applications/Google Chrome.app") else None,
         viewport={"width": 1280, "height": 800},
         args=[
             "--disable-blink-features=AutomationControlled",
