@@ -110,22 +110,34 @@ def execute_job_radar(send_email: bool = False, target_count: int = 45, force_al
     for p in PROFILES:
         logger.info(f"  • {p.name}: {len(final_grouped.get(p.id, []))} jobs")
 
-    # 5. Generate HTML Email Digest
+    # 5. Prepare application packages and generate interactive application dashboard
+    from src.applier.manager import ApplicationManager
+    from src.applier.browser_applier import BrowserApplier, REVIEW_HTML_PATH
+
+    manager = ApplicationManager()
+    packages = [manager.prepare_package_for_match(m) for m in final_selected]
+
+    browser_applier = BrowserApplier()
+    dashboard_html = browser_applier.generate_review_dashboard(packages, run_date=run_date)
+    logger.info(f"⚡ Interactive Application Dashboard generated and saved to: {REVIEW_HTML_PATH}")
+
+    # 6. Generate HTML Email Digest
     notifier = EmailNotifier()
-    html_content = notifier.generate_html_digest(final_grouped, run_date)
+    html_content = notifier.generate_html_digest(final_grouped, run_date, has_dashboard=True)
     logger.info(f"HTML digest generated and saved to: {PREVIEW_HTML_PATH}")
 
-    # 6. Dispatch or Preview
+    # 7. Dispatch or Preview
     if send_email:
-        success = notifier.dispatch(html_content, run_date, total_final)
+        success = notifier.dispatch(html_content, run_date, total_final, dashboard_html=dashboard_html)
         if success:
             deduplicator.record_sent_jobs(final_selected, run_date)
             logger.info("✨ Successfully recorded sent jobs in history database.")
     else:
         logger.info("ℹ️ Running in preview mode. To email these jobs, provide --send or set SMTP credentials in .env.")
+        logger.info(f"📎 Dashboard ready for review at: {REVIEW_HTML_PATH}")
         # In preview/test mode, also optionally record if not testing
         print("\n" + "=" * 65)
-        print("SAMPLE OF CURATED JOBS READY FOR EMAIL:")
+        print("SAMPLE OF CURATED JOBS READY FOR EMAIL & DASHBOARD:")
         for idx, m in enumerate(final_selected[:8], 1):
             print(f"{idx}. [{m.profile_name[:12]}] {m.job.title} @ {m.job.company} ({m.job.location})")
             print(f"   Score: {int(m.match_score)}% | {m.freshness_badge} | URL: {m.job.url}")

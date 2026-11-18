@@ -3,7 +3,8 @@ import smtplib
 import ssl
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
-from typing import List, Dict
+from email.mime.application import MIMEApplication
+from typing import List, Dict, Optional
 from config import CANDIDATE_INFO, PREVIEW_HTML_PATH
 from src.models import JobMatch
 from src.scrapers.base import logger
@@ -40,7 +41,7 @@ class EmailNotifier:
         self.smtp_pass = os.getenv("SMTP_PASSWORD", "")
         self.to_email = os.getenv("RECIPIENT_EMAIL", CANDIDATE_INFO["email"])
 
-    def generate_html_digest(self, matches_by_profile: Dict[str, List[JobMatch]], run_date: str) -> str:
+    def generate_html_digest(self, matches_by_profile: Dict[str, List[JobMatch]], run_date: str, has_dashboard: bool = True) -> str:
         total_jobs = sum(len(m_list) for m_list in matches_by_profile.values())
 
         sections_html = ""
@@ -82,11 +83,16 @@ class EmailNotifier:
                         </div>
                     </div>
 
-                    <div style="margin:8px 0;font-size:12px;color:#4b5563;">
+                    <div style="margin:6px 0;font-size:12px;color:#4b5563;">
                         <span style="color:#6b7280;">Matched Stack:</span> {skill_pills}
                     </div>
 
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px dashed #f3f4f6;">
+                    <div style="background:#f8fafc;border-radius:6px;padding:8px 12px;margin:8px 0;font-size:12px;color:#334155;">
+                        <strong>📄 Recommended Resume:</strong> <code style="background:#e0f2fe;color:#0369a1;padding:1px 6px;border-radius:4px;font-weight:700;">{prof_id}.pdf</code> &bull; 
+                        <span style="color:#64748b;">Notice: 30d &bull; 2.5 YOE &bull; Pune / Remote</span>
+                    </div>
+
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px dashed #f3f4f6;">
                         <span style="font-size:11px;color:#9ca3af;">Source: {m.job.source} &bull; {m.job.posted_at}</span>
                         <a href="{m.job.url}" target="_blank" style="background:#2563eb;color:#ffffff;padding:6px 14px;border-radius:6px;font-size:12px;font-weight:600;text-decoration:none;display:inline-block;">
                             Apply Opening &rarr;
@@ -107,6 +113,23 @@ class EmailNotifier:
                 {cards_html}
             </div>
             """
+
+        dashboard_callout = """
+        <!-- Attached Dashboard Notification Callout -->
+        <div style="background:#eff6ff;border:2px solid #3b82f6;border-radius:10px;padding:16px 20px;margin:20px 24px 0 24px;">
+            <div style="display:flex;align-items:center;">
+                <span style="font-size:26px;margin-right:12px;line-height:1;">⚡</span>
+                <div>
+                    <h3 style="margin:0 0 4px 0;font-size:15px;color:#1e40af;font-weight:700;">
+                        Interactive Application Dashboard Attached!
+                    </h3>
+                    <p style="margin:0;font-size:13px;color:#1e3a8a;line-height:1.4;">
+                        We have attached <strong>JobHunter_Apply_Dashboard.html</strong> to this email. Open it in Chrome or Safari on your computer or phone to browse all {total_jobs} jobs with 1-click tailored pitch copying, recommended resumes, and application tracking!
+                    </p>
+                </div>
+            </div>
+        </div>
+        """ if has_dashboard else ""
 
         html = f"""<!DOCTYPE html>
 <html>
@@ -129,8 +152,10 @@ class EmailNotifier:
             </p>
         </div>
 
+        {dashboard_callout}
+
         <!-- Quick Summary Bar -->
-        <div style="background:#f8fafc;border-bottom:1px solid #e2e8f0;padding:14px 24px;display:flex;justify-content:space-around;text-align:center;">
+        <div style="background:#f8fafc;border-bottom:1px solid #e2e8f0;padding:14px 24px;display:flex;justify-content:space-around;text-align:center;margin-top:16px;">
             <div>
                 <span style="display:block;font-size:20px;font-weight:800;color:#1e40af;">{total_jobs}</span>
                 <span style="font-size:11px;color:#64748b;font-weight:600;text-transform:uppercase;">Fresh Jobs Found</span>
@@ -171,8 +196,8 @@ class EmailNotifier:
 
         return html
 
-    def dispatch(self, html_content: str, run_date: str, job_count: int) -> bool:
-        """Sends the digest email or falls back to local preview."""
+    def dispatch(self, html_content: str, run_date: str, job_count: int, dashboard_html: Optional[str] = None) -> bool:
+        """Sends the digest email with attached interactive HTML application dashboard."""
         if not self.smtp_user or not self.smtp_pass:
             logger.warning(
                 f"[Notifier] SMTP credentials not set. Saved HTML digest preview to: {PREVIEW_HTML_PATH}\n"
@@ -180,14 +205,25 @@ class EmailNotifier:
             )
             return False
 
-        subject = f"🎯 {job_count} Fresh Tech Jobs for You ({run_date}) - AI, Backend & Frontend"
+        subject = f"🎯 {job_count} Fresh Tech Jobs for You ({run_date}) - AI, Backend & Frontend (Dashboard Attached)"
 
-        msg = MIMEMultipart("alternative")
+        # Use MIMEMultipart("mixed") so we can attach both HTML email body and interactive dashboard file
+        msg = MIMEMultipart("mixed")
         msg["Subject"] = subject
         msg["From"] = f"JobHunter AI <{self.smtp_user}>"
         msg["To"] = self.to_email
 
+        # Attach email body
         msg.attach(MIMEText(html_content, "html", "utf-8"))
+
+        # Attach interactive dashboard HTML file
+        if dashboard_html:
+            clean_date = run_date.replace(" ", "_").replace(",", "")
+            filename = f"JobHunter_Apply_Dashboard_{clean_date}.html"
+            part = MIMEApplication(dashboard_html.encode("utf-8"), Name=filename)
+            part["Content-Disposition"] = f'attachment; filename="{filename}"'
+            msg.attach(part)
+            logger.info(f"[Notifier] Attached interactive dashboard file ({filename}) to email.")
 
         try:
             logger.info(f"[Notifier] Connecting to SMTP server {self.smtp_host}:{self.smtp_port}...")

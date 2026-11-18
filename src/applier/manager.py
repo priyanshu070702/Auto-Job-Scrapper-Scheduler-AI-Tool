@@ -23,6 +23,45 @@ class ApplicationManager:
         self.email_applier = EmailApplier()
         self.browser_applier = BrowserApplier()
 
+    def prepare_package_for_match(self, match: JobMatch) -> Dict[str, Any]:
+        """Prepares a structured application package for a job match without submitting."""
+        job = match.job
+        profile_id = match.profile_id
+        app_id = str(uuid.uuid4())[:12]
+        resume_path = get_resume_path(profile_id)
+        cover_letter = generate_cover_letter(job, profile_id)
+        screening_answers = get_screening_answers(job, profile_id)
+
+        # Detect channel
+        if self.ats_applier.is_greenhouse_url(job.url):
+            channel = "greenhouse"
+        elif self.ats_applier.is_lever_url(job.url):
+            channel = "lever"
+        elif self.email_applier.extract_apply_email(job):
+            channel = "email"
+        elif "linkedin.com" in job.url.lower():
+            channel = "linkedin"
+        elif "naukri.com" in job.url.lower():
+            channel = "naukri"
+        else:
+            channel = "web"
+
+        return {
+            "application_id": app_id,
+            "job": job,
+            "profile_id": profile_id,
+            "profile_name": match.profile_name,
+            "match_score": match.match_score,
+            "matched_skills": match.matched_skills,
+            "freshness_badge": match.freshness_badge,
+            "summary_reason": match.summary_reason,
+            "resume_path": resume_path,
+            "cover_letter": cover_letter,
+            "screening_answers": screening_answers,
+            "channel": channel,
+            "status": "PENDING_REVIEW"
+        }
+
     def process_matches(
         self,
         matches: List[JobMatch],
