@@ -17,6 +17,11 @@ The system automatically scans live job boards (LinkedIn, Remotive, Arbeitnow, J
   - **LinkedIn Guest Job Search**: Scrapes live postings in India (Pune, Bangalore, Hyderabad, Remote) filtered for the last 24–72 hours (`f_TPR=r86400` / `r259200`) without requiring LinkedIn login or paid APIs.
   - **Remotive & RemoteOK**: Curated global remote developer openings.
   - **Arbeitnow & Jobicy**: Live engineering and tech postings.
+- **Auto-Apply Engine & Assistant**:
+  - Automatically matches each job description to your exact corresponding resume (`ai_engineer.pdf`, `backend_engineer.pdf`, or `frontend_engineer.pdf`).
+  - Generates custom, tailored cover letters connecting your Fiserv/Brainvire achievements directly to the employer's requirements.
+  - Submits direct applications to Greenhouse & Lever ATS APIs, recruiter emails via SMTP, and creates an interactive 1-click apply dashboard for web forms.
+  - Permanently tracks applications in SQLite (`APPLIED`, `PENDING_REVIEW`, `FAILED`) to avoid duplicate submissions.
 - **SQLite Deduplication Engine**: Permanently remembers every job URL ever sent to you in `data/job_history.db`. You will **never** receive the same job twice!
 - **Targeted Daily Volume (30–50 Jobs)**: Balanced distribution (~10–15 AI roles, ~10–15 Backend roles, ~10–15 Frontend roles).
 - **Responsive HTML Email Digest**: Beautiful mobile-friendly email digest grouped by category with match score badges, top matching skills, location tags, and 1-click apply links.
