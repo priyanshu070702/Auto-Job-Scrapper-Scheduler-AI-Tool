@@ -24,7 +24,7 @@ def run_loop():
         if current_time_str == TARGET_TIME and last_run_date != today_str:
             logger.info(f"Triggering scheduled daily job run for {today_str}...")
             try:
-                execute_job_radar(send_email=True, target_count=40)
+                execute_job_radar(send_email=True, target_count=100)
                 last_run_date = today_str
             except Exception as e:
                 logger.error(f"Error during scheduled execution: {e}")
